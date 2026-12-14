@@ -142,6 +142,23 @@ try {
 
   await navigation.getByRole("button", { name: "图库", exact: true }).click();
   await expect(grid).toBeVisible();
+  const opener = card(assets[146].name).locator(".media-cover");
+  await viewport.focus();
+  for (let step = 0; step < 120 && !(await opener.count()); step++) {
+    await page.keyboard.press("PageDown");
+    await page.waitForTimeout(130);
+  }
+  await opener.click();
+  const position = page.locator(".viewer-top small");
+  await expect(position).toHaveText("147 / 450");
+  for (let current = 148; current <= 156; current++) {
+    await page.keyboard.press("ArrowRight");
+    await expect(position).toHaveText(current + " / 450");
+  }
+  await page.keyboard.press("Escape");
+  const returned = card(assets[155].name).locator(".media-cover");
+  await expect(returned).toBeFocused();
+  await expect(returned).toBeInViewport({ ratio: 0.99 });
   await loadAll();
   const selected = assets.at(-1);
   await card(selected.name)

@@ -159,7 +159,8 @@ export function Viewer({
       window.removeEventListener("keydown", handler);
       closeWatcher?.removeEventListener("close", onClose);
       closeWatcher?.destroy();
-      saved?.focus();
+      // The grid restores the last viewed photo, which can be pages away from the opener.
+      saved?.focus({ preventScroll: true });
     };
   }, [onClose]);
   const act = async (command: string, args: unknown) => {

@@ -453,11 +453,12 @@ export function Gallery({
       row.assets?.some((item) => item.id === id),
     );
     if (!el || !row) return;
+    const top = row.top + (parseFloat(getComputedStyle(el).paddingTop) || 0);
     if (
-      row.top < el.scrollTop ||
-      row.top + row.height > el.scrollTop + el.clientHeight
+      top < el.scrollTop ||
+      top + row.height > el.scrollTop + el.clientHeight
     ) {
-      el.scrollTop = Math.max(0, row.top - (el.clientHeight - row.height) / 2);
+      el.scrollTop = Math.max(0, top - (el.clientHeight - row.height) / 2);
       setDimensions((prev) => ({ ...prev, scroll: el.scrollTop }));
     }
     const frame = requestAnimationFrame(() =>
@@ -483,7 +484,16 @@ export function Gallery({
     }
   };
   useEffect(() => {
-    if (!viewer || activeIndex < 0) return;
+    if (!viewer) return;
+    if (activeIndex < 0) {
+      // Removing the current favorite or changing its tags can remove it from this query.
+      if (!loading && !error && pageQuery.current === queryKey) {
+        nextPhoto.current = null;
+        setViewer(null);
+        viewport.current?.focus({ preventScroll: true });
+      }
+      return;
+    }
     const requested = nextPhoto.current;
     if (requested?.id === viewer && page.items[activeIndex + requested.step]) {
       nextPhoto.current = null;
@@ -494,7 +504,16 @@ export function Gallery({
     if (activeIndex >= page.items.length - 4 && nextOffset.current < page.total)
       void load("append");
     else if (activeIndex < 3 && first > 0) void load("prepend");
-  }, [viewer, page.items, page.total, activeIndex, error, loading, first]);
+  }, [
+    viewer,
+    page.items,
+    page.total,
+    activeIndex,
+    error,
+    loading,
+    first,
+    queryKey,
+  ]);
   const submittingAlbum = useRef(false);
   const addAlbum = async (album?: Album) => {
     if (submittingAlbum.current) return;

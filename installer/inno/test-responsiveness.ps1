@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $probeProject=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $probeProduct=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'product.json') -Raw | ConvertFrom-Json
-$probeParent=switch($probeProduct.Kind){'fan'{'work'} 'landrop'{'.local'} 'network'{'.runtime'}}
+$probeParent=switch($probeProduct.Kind){'fan'{'work'} 'landrop'{'.local'} 'network'{'.runtime'} 'media'{'.runtime'} default{throw 'Unsupported responsiveness QA target.'}}
 $probeRoot=Join-Path $probeProject ($probeParent+'\inno-qa-'+[Guid]::NewGuid().ToString('N'))
 $probeSetup=Join-Path $probeRoot ($probeProduct.Name+'-responsiveness-qa.exe')
 & (Join-Path $PSScriptRoot 'build.ps1') -PayloadDirectory $PayloadDirectory -Version $Version -OutputFile $probeSetup -CompilerPath $CompilerPath -QaRoot $probeRoot | Write-Host
