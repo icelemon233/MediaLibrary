@@ -1,0 +1,40 @@
+diff --git a/dist/index.js b/dist/index.js
+index d07b9d2..de1e45e 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -209,7 +209,7 @@ function cn({
+     let p = 0;
+     const C = () => {
+       if (!e.current || !r.current) return;
+-      const u = e.current.getBoundingClientRect(), d = r.current.getBoundingClientRect(), f = 12, v = 8, B = Math.max(0, innerWidth - f * 2), N = Math.min(i ? u.width : d.width, B), I = Math.max(r.current.scrollHeight, d.height), m = Math.max(0, innerHeight - u.bottom - v - f), b = Math.max(0, u.top - v - f);
++      const u = e.current.getBoundingClientRect(), d = r.current.getBoundingClientRect(), f = 12, v = 4, B = Math.max(0, innerWidth - f * 2), N = Math.min(i ? u.width : d.width, B), I = Math.max(r.current.scrollHeight, d.height), m = Math.max(0, innerHeight - u.bottom - v - f), b = Math.max(0, u.top - v - f);
+       let Y = a.startsWith("top");
+       Y && b < I && m > b && (Y = !1), !Y && m < I && b > m && (Y = !0);
+       const x = Math.min(innerHeight - f * 2, Y ? b : m), F = Math.min(I, x), V = a.endsWith("Right") ? u.right - N : u.left, P = {
+@@ -4145,7 +4145,7 @@ const ao = Object.assign(lt, { useMessage: ii }), oi = H.forwardRef(
+         children: [
+           /* @__PURE__ */ M("div", { className: "cinna-modal__header", children: [
+             /* @__PURE__ */ t("strong", { id: N, children: n }),
+-            o && /* @__PURE__ */ t("button", { type: "button", "aria-label": "Close modal", onClick: V, children: "×" })
++            o && /* @__PURE__ */ t("button", { type: "button", "aria-label": "关闭弹窗", onClick: V, children: "×" })
+           ] }),
+           /* @__PURE__ */ t("div", { className: "cinna-modal__body", children: d }),
+           b && /* @__PURE__ */ t("p", { role: "alert", className: "cinna-modal__error", children: b }),
+@@ -4935,7 +4935,7 @@ const fi = H.forwardRef(
+             {
+               type: "button",
+               className: "cinna-select__clear",
+-              "aria-label": "Clear selection",
++              "aria-label": "清除选择",
+               disabled: N,
+               onClick: () => {
+                 V(c === "multiple" ? [] : ""), k("");
+@@ -4949,7 +4949,7 @@ const fi = H.forwardRef(
+               {
+                 autoFocus: !0,
+                 "data-cinna-autofocus": !0,
+-                "aria-label": "Search options",
++                "aria-label": "搜索选项",
+                 role: "combobox",
+                 "aria-autocomplete": "list",
+                 "aria-expanded": U,

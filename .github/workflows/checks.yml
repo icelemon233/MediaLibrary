@@ -1,0 +1,28 @@
+name: Windows checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global --ignore-scripts pnpm@11.25.0
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm assets
+      - run: pnpm check
+      - run: pnpm format:check
+      - run: pnpm build
+      - run: dotnet restore tests/MediaLibrary.Tests.csproj --locked-mode
+      - run: dotnet test tests/MediaLibrary.Tests.csproj --no-restore
+      - run: dotnet restore native/MediaLibrary.Native/MediaLibrary.Native.csproj --locked-mode
+      - run: dotnet build native/MediaLibrary.Native/MediaLibrary.Native.csproj --no-restore

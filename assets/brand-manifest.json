@@ -1,0 +1,47 @@
+{
+  "product": "MediaLibrary",
+  "origin": "CinnaAssets",
+  "version": "1.4.0",
+  "editions": [
+    "05",
+    "08"
+  ],
+  "derivatives": [
+    {
+      "path": "assets/icon.ico",
+      "sha256": "6f3ca70272ffc39caf99a611445153e7865b81e0f8d0d806433350f638932e55"
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "97f096a9e37500e00586853ae043727e442232f75cfec6f36c21c19e364bffa8"
+    },
+    {
+      "path": "assets/tray.png",
+      "sha256": "fc96bfb698951637be09003d6a527d4e1f167f5e4c0faa3a128ba1c140b2999e"
+    },
+    {
+      "path": "desktop/app-dark.ico",
+      "sha256": "14167c57f6632b8692c02a2033affb3f84a3efe14c1a69ef9fba0ad71c10b24d"
+    },
+    {
+      "path": "public/icon.png",
+      "sha256": "97f096a9e37500e00586853ae043727e442232f75cfec6f36c21c19e364bffa8"
+    },
+    {
+      "path": "public/title.png",
+      "sha256": "fc96bfb698951637be09003d6a527d4e1f167f5e4c0faa3a128ba1c140b2999e"
+    },
+    {
+      "path": "public/icon-dark.png",
+      "sha256": "a600c26c8f107f988f142e9791e34d4a503ad67e1028cd23ff4fef81eae8742e"
+    },
+    {
+      "path": "public/title-dark.png",
+      "sha256": "2a91f41f48365957dde46c655aa9c381d289c98ad244327f79cb0a311fc62c48"
+    },
+    {
+      "path": "assets/readme-icon.png",
+      "sha256": "97f096a9e37500e00586853ae043727e442232f75cfec6f36c21c19e364bffa8"
+    }
+  ]
+}

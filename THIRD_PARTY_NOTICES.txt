@@ -1,0 +1,15 @@
+MediaLibrary — third-party components
+
+Cinna Design React 0.2.0: MIT; packaged license in licenses/cinna-design-react.txt.
+React / React DOM 19.3.1 and Lucide: MIT / ISC; corresponding licenses are included.
+Microsoft .NET 10 and Microsoft.Data.Sqlite: MIT. Runtime notices are included in the self-contained publish output. https://github.com/dotnet/runtime and https://github.com/dotnet/efcore
+SQLite: public domain. https://sqlite.org/copyright.html
+Electron 45.0.0: MIT. Electron's LICENSE and Chromium third-party notices are included beside the application executable. https://www.electronjs.org/ and https://github.com/electron/electron
+
+ExifTool 13.61 by Phil Harvey. The Windows distribution includes its GPL-3.0 license under tools/exiftool/exiftool_files/LICENSE and licenses/ExifTool-GPL-3.0.txt. Corresponding Perl module sources are included in that distribution. Upstream source and documentation: https://github.com/exiftool/exiftool and https://exiftool.org/
+
+FFmpeg 9.0 full build by Gyan. This executable is invoked as a separate process. Its GPL license and distributor README are included under licenses/ffmpeg-*.txt. Build distribution and configuration: https://www.gyan.dev/ffmpeg/builds/ . Corresponding FFmpeg source: https://github.com/FFmpeg/FFmpeg/tree/n9.0 . Preserve the build provider's source and license notices when redistributing this binary.
+
+The installer uses Inno Setup and the existing Cinna native scene interface. Installer component notices are included under licenses/installer-ui.
+
+MediaLibrary application and installer illustrations were generated with OpenAI's built-in image generation tool from the supplied Cinna character references. They contain no images from the user's personal media library.

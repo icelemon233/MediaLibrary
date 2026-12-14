@@ -1,0 +1,6 @@
+patchedDependencies:
+  "@cinna-design/react@0.2.0": patches/@cinna-design__react@0.2.0.patch
+allowBuilds:
+  electron: true
+  electron-winstaller: false
+  esbuild: true
