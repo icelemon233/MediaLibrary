@@ -45,11 +45,13 @@ const plan = (await rpc("plans.list"))[0];
 const detail = await rpc("plan.get", { id: plan.id });
 const groups = detail.groups.map((g) => ({
   ...g,
-  confirmed: g.start !== "0001-01-01",
+  confirmed: !!g.start && g.start !== "0001-01-01",
 }));
 await rpc("plan.prepare", { id: plan.id, groups });
 await idle();
 const preview = await rpc("plan.get", { id: plan.id });
+expect(groups.filter((g) => !g.confirmed)).toHaveLength(1);
+expect(preview.actions).toEqual({ copy: 42, skip: 1 });
 console.log("PREVIEW", JSON.stringify(preview.actions));
 await page.getByRole("button", { name: "执行归档", exact: true }).click();
 await expect(page.getByRole("dialog")).toBeVisible();

@@ -53,7 +53,7 @@ try {
       id: plan.id,
       groups: plan.groups.map((group) => ({
         ...group,
-        confirmed: group.start !== "0001-01-01",
+        confirmed: !!group.start && group.start !== "0001-01-01",
       })),
     });
     await idle();
@@ -170,7 +170,8 @@ try {
     exact: true,
   });
   await favoriteButton.scrollIntoViewIfNeeded();
-  await expect(favoriteButton).toBeInViewport({ ratio: 1 });
+  // Fractional display scaling can round a fully visible edge down by a subpixel.
+  await expect(favoriteButton).toBeInViewport({ ratio: 0.999 });
   await page.waitForTimeout(250);
   const beforeFavorite = await readingPosition();
   expect(beforeFavorite.scrollTop).toBeGreaterThan(1000);
@@ -195,7 +196,7 @@ try {
     exact: true,
   });
   await removalButton.scrollIntoViewIfNeeded();
-  await expect(removalButton).toBeInViewport({ ratio: 1 });
+  await expect(removalButton).toBeInViewport({ ratio: 0.999 });
   await page.waitForTimeout(250);
   const beforeRemoval = await readingPosition();
   expect(beforeRemoval.anchor).toBe(removalName);
